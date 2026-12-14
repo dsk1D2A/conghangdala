@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从夯到拉 · 角色喜好报告</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== 游戏界面 ==================== -->
+<div id="game" class="hidden">
+  <header class="bar">
+    <div class="brand">从<span class="a">夯</span>到<span class="b">拉</span></div>
+    <div class="progress-wrap">
+      <div class="progress">
+        <div class="fill" id="pfill"></div>
+        <div class="tick" id="ptick"><span>基础报告</span></div>
+      </div>
+      <div class="progress-text" id="ptext">准备开始…</div>
+    </div>
+    <div class="baractions">
+      <button class="ghost" id="btn-undo" title="Ctrl+Z">↶ 回退</button>
+      <button class="ghost accent" id="btn-report">看报告</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- 1v1 -->
+    <div id="q1v1" class="q1v1 hidden">
+      <button class="pick" id="pick-left">
+        <div class="frame"><img alt=""><div class="hintbar">选这个</div></div>
+        <div class="pname"></div><div class="pmeta"></div>
+      </button>
+      <div class="mid">
+        <div class="vs">VS</div>
+        <button class="tie" id="btn-tie">差不多</button>
+      </div>
+      <button class="pick" id="pick-right">
+        <div class="frame"><img alt=""><div class="hintbar">选这个</div></div>
+        <div class="pname"></div><div class="pmeta"></div>
+      </button>
+    </div>
+
+    <!-- 多人排序 -->
+    <div id="qrank" class="qrank hidden">
+      <div class="qtitle">按喜欢的程度，从<b>最喜欢</b>开始依次点击</div>
+      <div class="rankrow" id="rankrow"></div>
+      <div class="rankhint" id="rankhint">点第 1 个 = 最喜欢</div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="keys">
+      <span><kbd>←</kbd> 左</span><kbd>空格</kbd><span>差不多</span><kbd>→</kbd><span>右</span>
+      <span class="sep">·</span><kbd>Ctrl</kbd><kbd>Z</kbd><span>回退</span>
+    </div>
+    <div class="counter" id="counter"></div>
+  </footer>
+</div>
+
+<!-- ==================== 开局向导 ==================== -->
+<div id="wizard">
+  <div class="wiz orn">
+    <div class="wiz-head">
+      <h1>从<span class="a">夯</span>到<span class="b">拉</span></h1>
+      <p>两两比较（或几人排序），排出你的角色五档。<br>
+         不用排完 —— 到了「基础报告」线就可以直接看结果。<br><span class="wiz-note">本页完全在你的浏览器里计算，成绩只存在这台设备上，不上传任何服务器。<br>换一台设备打开，就是一段全新的排序。</span></p>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><i>1</i> 选数据集</div>
+      <div class="dims" id="dimtabs"></div>
+      <div class="values" id="dimvals"></div>
+      <div class="custom hidden" id="custom"></div>
+      <div class="count-line">
+        当前 <b id="cnt">0</b> 人
+        <button class="ghost tiny hidden" id="btn-clear">清空筛选</button>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-label"><i>2</i> 选模式</div>
+      <div class="modes" id="modes">
+        <button class="mode" data-mode="1v1">
+          <b>1v1</b><span>二选一，最轻松，题最多</span><em></em></button>
+        <button class="mode sel" data-mode="r3">
+          <b>3 人排序</b><span>一次点三下，不费脑</span><em></em></button>
+        <button class="mode" data-mode="r4">
+          <b>4 人排序</b><span>题最少，但一次要想四件事</span><em></em></button>
+        <button class="mode" data-mode="r5">
+          <b>5 人排序</b><span>一次排五个，最费脑</span><em></em></button>
+      </div>
+    </div>
+
+    <div class="go">
+      <button id="btn-start" disabled>开始</button>
+      <div class="go-note" id="gonote"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 报告 ==================== -->
+<div id="report" class="hidden">
+  <div class="rp">
+    <div class="rp-top">
+      <button class="ghost" id="btn-back">← 继续排</button>
+      <div class="rp-acts">
+        <button class="ghost accent" id="btn-share">生成分享图</button>
+        <button class="ghost danger" id="btn-restart">换一局</button>
+      </div>
+    </div>
+    <div id="rp-body"></div>
+  </div>
+</div>
+
+<!-- ==================== 分享长图 ==================== -->
+<div id="share" class="hidden">
+  <div class="share-box">
+    <div class="share-bar">
+      <span>长图已生成 · 手机上长按图片也能保存</span>
+      <button class="ghost tiny" id="share-close">关闭</button>
+    </div>
+    <div class="share-view"><img id="share-img" alt="从夯到拉报告长图"></div>
+    <div class="share-acts">
+      <a class="ghost accent" id="share-dl" download="从夯到拉-报告.png">下载图片</a>
+      <button class="ghost hidden" id="share-native">分享…</button>
+    </div>
+  </div>
+</div>
+
+<script src="linalg.js"></script>
+<script src="engine.js"></script>
+<script src="xp.js"></script>
+<script src="local.js"></script>
+<script src="share.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
