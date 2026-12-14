@@ -697,6 +697,30 @@ kbd{
 .tip b{color:var(--gold-hi)}
 .tip .tip-dim{color:var(--dim2)}
 
+/* ============ 基础线岔路 ============ */
+#basicdlg{
+  position:fixed; inset:0; z-index:55; display:flex; align-items:center;
+  justify-content:center; padding:24px;
+  background:rgba(4,7,10,.86); backdrop-filter:blur(3px);
+  animation:fadein .18s ease;
+}
+.dlg{
+  position:relative; width:min(430px,100%); padding:30px 30px 24px;
+  background:linear-gradient(160deg,rgba(21,36,50,.97),rgba(9,15,21,.98));
+  border:1px solid var(--line2);
+  box-shadow:0 0 0 6px rgba(6,11,16,.85), 0 34px 80px -34px #000;
+}
+.dlg-label{font-size:10px; letter-spacing:.34em; color:var(--gold-dp); margin-bottom:14px}
+.dlg-title{
+  font-family:var(--serif); font-size:25px; font-weight:700; letter-spacing:.14em;
+  margin-bottom:16px;
+  background:linear-gradient(180deg,#fdf7e8,#e6d3a8 46%,#bda068);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.dlg-text{font-size:13px; line-height:2; color:var(--dim); margin:0 0 26px}
+.dlg-acts{display:flex; gap:10px}
+.dlg-acts > *{flex:1; padding:12px 0; font-size:13px; text-align:center; letter-spacing:.1em}
+
 /* ============ 分享长图 ============ */
 .rp-acts{display:flex; gap:9px}
 #share{
@@ -878,4 +902,11 @@ kbd{
   .share-view{max-height:none}
   .share-acts{gap:8px}
   .share-acts > *{padding:13px 0; font-size:12.5px}
+
+  /* ---- 基础线岔路 ---- */
+  #basicdlg{padding:16px}
+  .dlg{padding:24px 19px 18px}
+  .dlg-title{font-size:21px; letter-spacing:.1em}
+  .dlg-text{font-size:12px; line-height:1.95; margin-bottom:22px}
+  .dlg-acts > *{padding:12px 0; font-size:12.5px; letter-spacing:.06em}
 }

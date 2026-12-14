@@ -119,7 +119,7 @@
 
     /* ---- 页眉 ---- */
     if (!dry) {
-      goldText(ctx, "从夯到拉", PAD, y, 54, 14);
+      goldText(ctx, "原神XP报告", PAD, y, 52, 12);
       const d = new Date();
       const ds = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       ctx.font = serifFont(20);
@@ -485,7 +485,7 @@
       ctx.fillStyle = "rgba(141,119,73,0.85)";
       ctx.font = serifFont(18);
       ls(ctx, 4);
-      ctx.fillText("从夯到拉", W - PAD, y + 34);
+      ctx.fillText("原神XP报告", W - PAD, y + 34);
       ls(ctx, 0);
       ctx.textAlign = "left";
     }

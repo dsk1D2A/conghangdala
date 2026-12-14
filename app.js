@@ -11,7 +11,7 @@ const EL = { 火: "#ef7a35", 水: "#4cc2f1", 风: "#74c2a8", 雷: "#af8ec1",
              草: "#a5c83b", 冰: "#9fd6e3", 岩: "#fab632" };
 const elVar = (c) => (c && EL[c.elem] ? ` style="--el:${EL[c.elem]}"` : "");
 
-let Q = null, T0 = 0, busy = false, MODE = "r3", K = 3, picked = [], roster = [], dims = [], ETAS = {}, TOTAL = 122, wiz = { dim: "all", vals: {}, custom: new Set() };
+let Q = null, T0 = 0, busy = false, MODE = "r4", K = 4, picked = [], roster = [], dims = [], ETAS = {}, TOTAL = 122, wiz = { dim: "all", vals: {}, custom: new Set() };
 
 /* ================= 工具 ================= */
 async function api(path, body) {
@@ -34,6 +34,7 @@ async function boot() {
   const ro = await api("/api/roster");
   roster = ro.cards || [];
   applyMeta(ro);
+  basicShown = !!(b.stats && b.stats.basic);   // 续排时已经过了线，别再弹一次
   showGame(); applyStats(b.stats); renderQuestion(b.question);
   if (location.hash === "#report") openReport();   // 可直接拿链接跳到报告
 }
@@ -184,7 +185,7 @@ $("#btn-start").onclick = async () => {
   const r = await api("/api/reset", { dataset, mode: MODE });
   $("#btn-start").textContent = "开始";
   if (!r.ok) { alert(r.err || "启动失败"); $("#btn-start").disabled = false; return; }
-  K = r.k; showGame(); applyStats(r.stats); renderQuestion(r.question);
+  K = r.k; showGame(); basicShown = false; applyStats(r.stats); renderQuestion(r.question);
 };
 
 /* ================= 出题渲染 ================= */
@@ -281,6 +282,14 @@ async function finishRank() {
   setTimeout(() => renderQuestion(r.question), 160);
 }
 
+/* 第一次跨过基础线时问一句：现在就看，还是继续排得更准 */
+let basicShown = false;
+function maybePromptBasic(s) {
+  if (basicShown || !s || !s.basic) return;
+  basicShown = true;
+  $("#basicdlg").classList.remove("hidden");
+}
+
 /* ================= 进度与统计 ================= */
 function applyStats(s) {
   if (!s) return;
@@ -300,6 +309,7 @@ function applyStats(s) {
   if (s.tau != null) txt += ` · 置信度 τ ${s.tau.toFixed(2)}`;
   $("#ptext").textContent = txt;
   $("#counter").textContent = `已答 ${s.answered} 题 · 档位已定 ${s.decided}/${s.n}`;
+  maybePromptBasic(s);
 }
 
 /* ================= 回退 ================= */
@@ -336,7 +346,9 @@ function closeShare() {
 $("#share-close").onclick = closeShare;
 $("#share").onclick = (e) => { if (e.target.id === "share") closeShare(); };
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !$("#share").classList.contains("hidden")) closeShare();
+  if (e.key !== "Escape") return;
+  if (!$("#share").classList.contains("hidden")) closeShare();
+  else if (!$("#basicdlg").classList.contains("hidden")) $("#basicdlg").classList.add("hidden");
 });
 
 $("#btn-share").onclick = async () => {
@@ -370,8 +382,15 @@ $("#btn-share").onclick = async () => {
 
 $("#share-native").onclick = async () => {
   if (!shareBlob) return;
-  const f = new File([shareBlob], "从夯到拉-报告.png", { type: "image/png" });
-  try { await navigator.share({ files: [f], title: "从夯到拉 · 我的角色五档" }); } catch (_) {}
+  const f = new File([shareBlob], "原神XP报告.png", { type: "image/png" });
+  try { await navigator.share({ files: [f], title: "原神XP报告" }); } catch (_) {}
+};
+
+/* ---------- 到了基础线之后的岔路 ---------- */
+$("#dlg-report").onclick = () => { $("#basicdlg").classList.add("hidden"); openReport(); };
+$("#dlg-continue").onclick = () => $("#basicdlg").classList.add("hidden");
+$("#basicdlg").onclick = (e) => {
+  if (e.target.id === "basicdlg") $("#basicdlg").classList.add("hidden");
 };
 
 function renderReport(r) {
@@ -381,7 +400,7 @@ function renderReport(r) {
   const pct = (x) => Math.round(x * 100) + "%";
   const md = (s) => String(s || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 
-  H.push(`<h1>你的从夯到拉报告</h1>
+  H.push(`<h1>原神XP报告</h1>
     <div class="sub">${r.n} 人 · ${r.mode === "1v1" ? "1v1 模式" : r.mode[1] + " 人排序"} ·
       ${r.answered} 题 · ${r.elapsed_min} 分钟 · 置信度 τ = ${r.tau.toFixed(2)}</div>`);
 

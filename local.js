@@ -14,7 +14,7 @@
   const PROPS = [0.05, 0.15, 0.30, 0.30, 0.20];
   const FLIP_START = 0.66, FLIP_BASIC = 0.38, FLIP_FINE = 0.24;
   const INIT_ETA = { "1v1": 3.10, r3: 1.49, r4: 0.84, r5: 0.58 };
-  const DEFAULT_MODE = "r3";
+  const DEFAULT_MODE = "r4";
   const STORE_KEY = "conghangdala.session.v1";
 
   const REGION_MAP = {

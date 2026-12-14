@@ -84,10 +84,10 @@
       <div class="modes" id="modes">
         <button class="mode" data-mode="1v1">
           <b>1v1</b><span>二选一，最轻松，题最多</span><em></em></button>
-        <button class="mode sel" data-mode="r3">
-          <b>3 人排序</b><span>一次点三下，不费脑</span><em></em></button>
-        <button class="mode" data-mode="r4">
-          <b>4 人排序</b><span>题最少，但一次要想四件事</span><em></em></button>
+        <button class="mode" data-mode="r3">
+          <b>3 人排序</b><span>一次点三下，最不费脑</span><em></em></button>
+        <button class="mode sel" data-mode="r4">
+          <b>4 人排序</b><span>题最少，一次要想四件事</span><em></em></button>
         <button class="mode" data-mode="r5">
           <b>5 人排序</b><span>一次排五个，最费脑</span><em></em></button>
       </div>
@@ -114,6 +114,22 @@
   </div>
 </div>
 
+<!-- ==================== 过了基础线的岔路 ==================== -->
+<div id="basicdlg" class="hidden">
+  <div class="dlg orn">
+    <div class="dlg-label">基础线已过</div>
+    <div class="dlg-title">报告可以出了</div>
+    <p class="dlg-text">
+      现在的准确度大概是「大致能把人排开」。<br>
+      继续排下去，分界线附近那几个人会越来越确定，五档也会更稳。
+    </p>
+    <div class="dlg-acts">
+      <button class="ghost" id="dlg-report">现在就看</button>
+      <button class="ghost accent" id="dlg-continue">继续排</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== 分享长图 ==================== -->
 <div id="share" class="hidden">
   <div class="share-box">
@@ -121,9 +137,9 @@
       <span>长图已生成 · 手机上长按图片也能保存</span>
       <button class="ghost tiny" id="share-close">关闭</button>
     </div>
-    <div class="share-view"><img id="share-img" alt="从夯到拉报告长图"></div>
+    <div class="share-view"><img id="share-img" alt="原神XP报告长图"></div>
     <div class="share-acts">
-      <a class="ghost accent" id="share-dl" download="从夯到拉-报告.png">下载图片</a>
+      <a class="ghost accent" id="share-dl" download="原神XP报告.png">下载图片</a>
       <button class="ghost hidden" id="share-native">分享…</button>
     </div>
   </div>
