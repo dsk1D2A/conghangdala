@@ -406,7 +406,7 @@
         etas: Object.fromEntries(Object.entries(INIT_ETA).map(([m, v]) => [m, Math.round(total * v)])),
         cards: STATE.all.map((c) => ({
           id: c.id, name: c.name, img: c.img, rarity: c.rarity,
-          region: c.region, body: c.body, elem: c.element,
+          region: c.region, body: c.body, gender: c.gender, elem: c.element,
         })),
       };
     }
