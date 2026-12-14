@@ -318,6 +318,11 @@ kbd{
 .wiz-head h1 .a{color:#ffd98a}
 .wiz-head h1 .b{color:#bf7059}
 .wiz-head p{color:var(--dim); font-size:13px; line-height:2.05; margin:0; letter-spacing:.05em}
+.wiz-note{
+  display:inline-block; margin-top:12px; font-size:11.5px; line-height:1.85;
+  color:var(--dim2); letter-spacing:.03em;
+  border-top:1px solid var(--line); padding-top:10px;
+}
 
 .step{margin-bottom:32px; position:relative}
 .step-label{

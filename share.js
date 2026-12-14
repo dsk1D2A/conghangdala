@@ -495,13 +495,21 @@
   }
 
   /* ---------------- 对外 ---------------- */
-  window.buildShareCard = async function (r) {
+  window.buildShareCard = async function (r, onProgress) {
     const cards = new Set();
     ((r.xp && r.xp.head) || []).forEach((c) => cards.add(c));
     ((r.xp && r.xp.loved) || []).forEach((c) => cards.add(c));
     ((r.xp && r.xp.hated) || []).forEach((c) => cards.add(c));
     (r.tiers || []).forEach((row) => row.forEach((c) => cards.add(c)));
-    await Promise.all([...cards].map(async (c) => { c.__img = await loadImg(c.img); }));
+
+    // 头像要一张张下载，第一次会慢；报个进度，别让按钮看起来卡死
+    const total = cards.size;
+    let done = 0;
+    await Promise.all([...cards].map(async (c) => {
+      c.__img = await loadImg(c.img);
+      done += 1;
+      if (onProgress) onProgress(done, total);
+    }));
 
     const probe = document.createElement("canvas").getContext("2d");
     const h = Math.ceil(draw(probe, r, true));

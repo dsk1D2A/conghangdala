@@ -344,7 +344,9 @@ $("#btn-share").onclick = async () => {
   const btn = $("#btn-share"), label = btn.textContent;
   btn.disabled = true; btn.textContent = "生成中…";
   try {
-    const canvas = await window.buildShareCard(LAST);
+    const canvas = await window.buildShareCard(LAST, (done, total) => {
+      if (total > 6) btn.textContent = `生成中 ${done}/${total}`;
+    });
     shareBlob = await new Promise((res) => canvas.toBlob(res, "image/png"));
     if (!shareBlob) throw new Error("浏览器不支持导出");
     if (shareUrl) URL.revokeObjectURL(shareUrl);
