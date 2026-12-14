@@ -67,6 +67,24 @@
     return a + "…";
   }
 
+  /* 中文按字断行；dry 那一遍也调用它，保证高度算得准 */
+  function wrapLines(ctx, text, maxWidth) {
+    if (!text) return [];
+    const out = [];
+    let line = "";
+    for (const ch of String(text)) {
+      const test = line + ch;
+      if (line && ctx.measureText(test).width > maxWidth) {
+        out.push(line);
+        line = ch;
+      } else {
+        line = test;
+      }
+    }
+    if (line) out.push(line);
+    return out;
+  }
+
   const titleFont = (s) => `700 ${s}px ${SERIF}`;
   const serifFont = (s) => `600 ${s}px ${SERIF}`;
   const bodyFont = (s) => `400 ${s}px ${SANS}`;
@@ -323,7 +341,7 @@
             ctx.fillStyle = EL[c.elem] || GOLD;
             ctx.fillRect(cx0, y + CELL - 2, CELL, 2);
             ctx.font = bodyFont(13);
-            ctx.fillStyle = c.conf < 0.6 ? DIM2 : "#b9bcc0";
+            ctx.fillStyle = "#bdbbb3";      // 统一色：图片看不出「把握高不高」，深浅只会让人困惑
             ctx.textAlign = "center";
             ctx.fillText(clip(ctx, c.name, CELL), cx0 + CELL / 2, y + CELL + 14);
             ctx.textAlign = "left";
@@ -379,7 +397,17 @@
         }
         y += 38;
 
-        d.rows.slice(0, 6).forEach((q) => {
+        // 这一维的一句话结论（网页上鼠标悬停/看图就有，图片里得自己写出来）
+        const line = String(d.text || "").replace(/\*\*/g, "");
+        ctx.font = bodyFont(15);
+        const wrapped = wrapLines(ctx, line, ir - ip);
+        if (!dry) {
+          ctx.fillStyle = DIM;
+          wrapped.forEach((ln, i) => ctx.fillText(ln, ip, y + 15 + i * 23));
+        }
+        y += wrapped.length * 23 + 12;
+
+        d.rows.forEach((q) => {
           if (!dry) {
             const w = Math.max(2, (Math.abs(q.eff) / maxb) * (barW / 2 - 6));
             ctx.font = bodyFont(16);

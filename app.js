@@ -455,7 +455,7 @@ function renderReport(r) {
     xp.dims.forEach((d) => {
       H.push(`<div class="dimgroup"><div class="dname">${d.label}</div>
         <p class="dtext">${md(d.text)}</p>`);
-      d.rows.slice(0, 7).forEach((row) => {
+      d.rows.forEach((row) => {
         const w = (Math.abs(row.eff) / maxb) * 50;
         H.push(`<div class="brow"><div class="bv${row.sig ? " win" : ""}">${row.v}</div>
           <div class="wbar"><i class="${row.eff >= 0 ? "pos" : "neg"}" style="width:${w.toFixed(1)}%"></i></div>
